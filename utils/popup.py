@@ -1,5 +1,5 @@
 """
-utils/popup.py — Event-Driven, Thread-Safe Status Popup for Friday
+utils/popup.py — Event-Driven, Thread-Safe Status Popup for Mia
 =================================================================
 A large, clearly readable floating status card with push-to-talk button.
 
@@ -7,7 +7,7 @@ Shows:
   - 🟢 "Speak Now"          [BUTTON] when waiting for user — must click to speak
   - 🔵 "Listening..."       when user is actively speaking
   - 🟡 "Processing..."      when transcribing / thinking
-  - 🟣 "Friday is Speaking" when TTS is playing back — speak to interrupt
+  - 🟣 "Mia is Speaking" when TTS is playing back — speak to interrupt
 """
 
 import logging
@@ -148,7 +148,7 @@ class StatusPopup:
         top_row.pack(fill=tk.X)
 
         self.app_label = tk.Label(
-            top_row, text="FRIDAY",
+            top_row, text="MIA",
             fg=TEXT_DIM, bg=CARD_BG,
             font=("Segoe UI", 8, "bold"),
             anchor="w"
@@ -324,7 +324,7 @@ class StatusPopup:
             self.accent_bar.config(bg=YELLOW)
             self.dot_label.config(fg=YELLOW)
             self.status_label.config(text="Understanding...", fg=YELLOW)
-            self.hint_label.config(text="Friday is processing your speech...")
+            self.hint_label.config(text="Mia is processing your speech...")
             self.crawl_offset = 0
             self._animate_crawler(YELLOW)
 
@@ -334,15 +334,15 @@ class StatusPopup:
             self.accent_bar.config(bg=YELLOW)
             self.dot_label.config(fg=YELLOW)
             self.status_label.config(text="Thinking...", fg=YELLOW)
-            self.hint_label.config(text="Friday is generating a response...")
+            self.hint_label.config(text="Mia is generating a response...")
             self.crawl_offset = 0
             self._animate_crawler(YELLOW)
 
-        # ── FRIDAY IS SPEAKING — show red Interrupt button ───────────────────
+        # ── MIA IS SPEAKING — show red Interrupt button ───────────────────
         elif status == PopupStatus.SPEAKING:
             self.accent_bar.config(bg=PURPLE)
             self.dot_label.config(fg=PURPLE)
-            self.status_label.config(text="Friday is Speaking", fg=PURPLE)
+            self.status_label.config(text="Mia is Speaking", fg=PURPLE)
             self.hint_label.config(text="Click below to stop & speak.")
             # Show a red Stop & Speak button so user can manually interrupt
             self.speak_btn.config(

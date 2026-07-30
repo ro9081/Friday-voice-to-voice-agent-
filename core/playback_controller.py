@@ -5,7 +5,7 @@ logger = logging.getLogger(__name__)
 
 class PlaybackController:
     """
-    Centralized controller for Friday's audio playback.
+    Centralized controller for Mia's audio playback.
     Decouples workers from directly managing the speaker audio device and queues.
     """
     def __init__(self, context: Any, player: Any, queue_manager: Any):

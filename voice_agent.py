@@ -238,9 +238,9 @@ def main() -> None:
     def _ptt_callback():
         current_state = manager.context.get_state()
 
-        # If Friday is speaking, trigger manual interruption immediately
+        # If Mia is speaking, trigger manual interruption immediately
         if current_state == PipelineState.SPEAKING:
-            logger.info("Interruption triggered: user interrupted Friday playback via Speak Now click.")
+            logger.info("Interruption triggered: user interrupted Mia playback via Speak Now click.")
             # Signal workers to drop stale chunks
             manager.context.interruption_event.set()
             # Stop audio playback IMMEDIATELY — no queue worker latency
@@ -281,7 +281,7 @@ def main() -> None:
         manager.context.set_active_request_id(greeting_id)
         manager.context.set_state(PipelineState.SPEAKING)
         
-        print("\n[Friday]")
+        print("\n[Mia]")
         print("Hello, how can I help you?\n", flush=True)
         
         greeting_payload = SentencePayload(
@@ -298,7 +298,7 @@ def main() -> None:
     shutdown_event = manager.context.shutdown_event
 
     def _signal_handler(sig, frame):
-        print("\n\n[Ctrl+C] Shutting down Friday...", flush=True)
+        print("\n\n[Ctrl+C] Shutting down Mia...", flush=True)
         shutdown_event.set()
 
     signal.signal(signal.SIGINT, _signal_handler)

@@ -97,7 +97,7 @@ class StreamingLLMWorker(BaseWorker):
         first_token = True
         full_response = ""
 
-        print("\n[Friday]\n", end="", flush=True)
+        print("\n[Mia]\n", end="", flush=True)
 
         # ── Token stream ─────────────────────────────────────────────────
         stream = self.llm.generate_stream(prompt)

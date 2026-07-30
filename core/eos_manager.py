@@ -39,7 +39,7 @@ class EOSManager:
         self._default_silence_frames = self.consecutive_silence_frames
         self._default_silence_timeout_ms = self.silence_timeout_ms
         
-        # Dynamic threshold scaling multiplier during Friday playback (barge-in echo suppression)
+        # Dynamic threshold scaling multiplier during Mia playback (barge-in echo suppression)
         self.barge_in_rms_multiplier = float(eos_config.get("barge_in_rms_multiplier", 5.0))
         
         audio_cfg = self.config.get("audio", {})
@@ -89,15 +89,15 @@ class EOSManager:
                 self.noise_floor = max(0.005, min(0.050, sum(sorted_rms[:half_len]) / half_len))
 
         # 2. Adjust thresholds based on the pipeline's active playback state
-        # In a SPEAKING state, Friday is playing audio, so we scale up energy gating and speech start thresholds.
+        # In a SPEAKING state, Mia is playing audio, so we scale up energy gating and speech start thresholds.
         from pipeline.pipeline_state import PipelineState
-        is_friday_speaking = (current_state == PipelineState.SPEAKING)
+        is_mia_speaking = (current_state == PipelineState.SPEAKING)
         
         if is_mock_or_dummy:
             energy_gate = 0.0
             start_threshold = self.speech_start_threshold
         else:
-            if is_friday_speaking:
+            if is_mia_speaking:
                 energy_gate = self.noise_floor * self.barge_in_rms_multiplier
                 start_threshold = min(0.95, self.speech_start_threshold * 1.3)
             else:

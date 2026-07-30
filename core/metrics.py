@@ -134,7 +134,7 @@ class MetricsTracker:
         end_to_end = _get("total_turnaround_ms")
 
         print("\n====================================")
-        print("Friday Performance Summary")
+        print("Mia Performance Summary")
         print(f"Average STT        : {_fmt_ms(stt)}")
         print(f"Average LLM        : {_fmt_ms(llm)}")
         print(f"Average TTS        : {_fmt_ms(tts)}")

@@ -116,7 +116,7 @@ class PlaybackWorker(BaseWorker):
                 self.context.set_active_request_id(followup_id)
                 self.context.set_state(PipelineState.SPEAKING)
 
-                print("\n[Friday]")
+                print("\n[Mia]")
                 print("Anything else I can help you with?\n", flush=True)
 
                 from core.payloads import SentencePayload

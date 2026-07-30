@@ -37,7 +37,7 @@ class ConversationCoordinator:
         """Fired when VAD detects speech onset."""
         current_state = self.context.get_state()
         
-        # If Friday is speaking, this is a barge-in interruption
+        # If Mia is speaking, this is a barge-in interruption
         if current_state == PipelineState.SPEAKING:
             logger.info("Barge-in detected in SPEAKING state. Triggering interruption sequence.")
             self.context.set_state(PipelineState.INTERRUPTED)
